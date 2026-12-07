@@ -25,15 +25,15 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build agent
         run: npm run build
@@ -72,7 +72,7 @@ jobs:
           compact = f'''<!-- HF_BENCHMARK_START -->
           ## 🧪 Reproducible URL Intelligence Benchmark
 
-          The repository is continuously measured against the public **URL Intelligence Benchmark** on Hugging Face using the real network/safety layer and selected full `investigate()` runs.
+          This run covered **{data['benchmark_cases']} cases** on **{data['generated_at'][:10]}**. Live results can change with upstream sites.
 
           | Metric | Latest score |
           |---|---:|

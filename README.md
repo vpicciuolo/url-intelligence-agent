@@ -1,48 +1,54 @@
 # 🧠 URL Intelligence Agent
 
-<p align="center">
-  <strong>URL in. Identity, evidence and intelligence out.</strong>
-</p>
+Investigate a public URL from the command line. Trace a site’s identity, links and claims back to the pages where the agent found them. The default investigation runs without an AI key.
 
-<p align="center">
-  Evidence-first public web intelligence for developers, AI agents, marketplaces, directories, research, monitoring and automation.
-</p>
+[Try the hosted demo](https://huggingface.co/spaces/vpicciuolo/url-intelligence-agent) · [MCP](docs/MCP.md) · [HTTP API](docs/API.md) · [Deployment](docs/DEPLOYMENT.md) · [Release 1.5.0](https://github.com/vpicciuolo/url-intelligence-agent/releases/tag/v1.5.0) · [MIT](LICENSE)
 
-<p align="center">
-  <a href="https://github.com/vpicciuolo/url-intelligence-agent/releases/tag/v1.5.0"><img src="https://img.shields.io/badge/release-v1.5.0-00c853?style=for-the-badge" alt="v1.5.0 release"></a>
-  <img src="https://img.shields.io/badge/provenance_schema-1.0-0ea5e9?style=for-the-badge" alt="Provenance schema 1.0">
-  <img src="https://img.shields.io/badge/TypeScript-first-3178c6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Node-18.17%2B-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node 18.17+">
-  <img src="https://img.shields.io/badge/MCP-native-111827?style=for-the-badge" alt="MCP native">
-  <img src="https://img.shields.io/badge/MCP-2026--07--28-7c3aed?style=for-the-badge" alt="MCP 2026-07-28">
-  <img src="https://img.shields.io/badge/AI-optional-7c3aed?style=for-the-badge" alt="AI optional">
-  <img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge" alt="MIT">
-</p>
-<p align="center">
-  <a href="https://aiagentslisting.com/url-intelligence-agent">
-    <img src="https://aiagentslisting.com/url-intelligence-agent/badge.svg?theme=light" alt="Featured on AI Agents Listing" width="200" height="50" loading="lazy" />
-  </a>
-</p>
-<p align="center">
-  <img src="https://storage.mlcdn.com/account_image/2365654/725Q0AzeY15nwDK3JocgKXq5AhxRoNC53LUBchc7.png" alt="URL Intelligence Agent — turn any public URL into verified intelligence" width="100%">
-</p>
+# ⚡ 5-minute quick start
 
-<p align="center">
-  <a href="#-5-minute-quick-start"><img src="https://img.shields.io/badge/START-Quick%20Start-0ea5e9?style=for-the-badge" alt="Quick Start"></a>
-  <a href="docs/MCP.md"><img src="https://img.shields.io/badge/CONNECT-MCP-7c3aed?style=for-the-badge" alt="MCP Guide"></a>
-  <a href="docs/DEPLOYMENT.md"><img src="https://img.shields.io/badge/DEPLOY-Docker%20%26%20Server-2563eb?style=for-the-badge" alt="Deployment Guide"></a>
-  <a href="docs/API.md"><img src="https://img.shields.io/badge/USE-HTTP%20API-059669?style=for-the-badge" alt="HTTP API Guide"></a>
-  <a href="docs/PROVENANCE.md"><img src="https://img.shields.io/badge/READ-Provenance-0ea5e9?style=for-the-badge" alt="Provenance Guide"></a>
-  <a href="https://huggingface.co/spaces/vpicciuolo/url-intelligence-agent"><img src="https://img.shields.io/badge/Hugging%20Face-Live%20Space%20%26%20Remote%20MCP-FFD21E?style=for-the-badge" alt="Try URL Intelligence Agent on Hugging Face"></a>
-  <a href="https://hrn.ae/githubsupport"><img src="https://img.shields.io/badge/SUPPORT-Donate%20via%20Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Support via Stripe"></a>
-</p>
+Use a supported Node.js release and npm. From a terminal, run
 
----
+~~~bash
+git clone https://github.com/vpicciuolo/url-intelligence-agent.git
+cd url-intelligence-agent
+npm ci
+node dist/src/cli.js investigate https://example.com --raw --no-webhook --no-html
+~~~
+
+The command returns JSON. This excerpt shows the destination and identity from a real run on December 7, 2026.
+
+~~~json
+{
+  "inputUrl": "https://example.com",
+  "finalUrl": "https://example.com/",
+  "profile": "full-intelligence",
+  "entity": {
+    "name": {
+      "value": "Example Domain",
+      "confidence": 0.789,
+      "method": "first-party-extraction:page-title",
+      "sources": [
+        "https://example.com/"
+      ]
+    },
+    "type": {
+      "value": "website",
+      "confidence": 0.58,
+      "method": "first-party-extraction:generic-fallback",
+      "sources": [
+        "https://example.com/"
+      ]
+    }
+  }
+}
+~~~
+
+Check `provenance` for evidence behind the fields. Use `npm run dev` to explore the interactive menu or [generate a report](#-reports-and-exports). For a link preview alone, try the [lightweight metadata fetcher](https://github.com/vpicciuolo/url-metadata-social-fetcher).
 
 <!-- HF_BENCHMARK_START -->
 ## 🧪 Reproducible URL Intelligence Benchmark
 
-The repository is continuously measured against the public **URL Intelligence Benchmark** on Hugging Face using the real network/safety layer and selected full `investigate()` runs.
+On **2026-12-07**, the agent passed **55 of 55 cases**. Six HTML cases ran the full investigation. The rest exercise specific fetch, redirect, format and safety behavior. Live results can change with upstream sites.
 
 | Metric | Latest score |
 |---|---:|
@@ -83,77 +89,7 @@ The rule for the entire v1.5 line is simple:
 
 > **v1.4 remains the stable compatibility contract. v1.5 adds intelligence through one controlled extension namespace.**
 
-### Previous release: v1.4.0 — Semantic Reconciliation & Source Verification
-
-### 🧬 What's new in v1.4.0 — Semantic Reconciliation & Source Verification
-
-Version **1.4.0** strengthens the existing provenance engine so downstream agents inherit evidence they can inspect rather than certainty they must trust.
-
-- **Semantic cross-field reconciliation** connects the same metric across Open Graph, Twitter Cards, JSON-LD, API/runtime evidence and rendered content even when labels differ, while preserving each original observation and keeping explicit scope differences separate.
-- **Stronger stale-metadata detection** compares dynamic visible/API values against Meta, Open Graph, Twitter Cards, JSON-LD, Microdata and RDFa evidence without treating freshness as certainty.
-- **Bound-aware factual comparison** prevents values such as `80,000+` and `100,502` from becoming false contradictions when the lower bound is logically compatible.
-- **Traceable source resolution** keeps competing raw/normalised values, timestamps, confidence dimensions, source layers and reasoning attached to the resolved claim.
-- **Complete inspection metadata** states when a filtered/limited provenance response is truncated.
-- **Typed MCP output contracts** now describe nested provenance observations, claims, conflicts and verification matches for `inspect_provenance`, `verify_claim` and the provenance portion of `investigate_url`.
-
-Selecting a preferred value never deletes the alternatives. If the evidence cannot resolve a disagreement, the claim remains a conflict or drift state and the evidence trail stays intact.
-
-### Reporting suite
-
-The v1.4 report suite presents the evidence model in polished PDF, HTML, Markdown and JSON exports. PDF and HTML include visual summaries, structured tables, semantic reconciliation, stale-metadata analysis, conflict/drift registers, source-diversity summaries and traceable appendices. PDF footer pagination is regression-tested to prevent blank-page multiplication.
-
-### Previous release: v1.3.0 — Semantic Conflict Intelligence
-
-Version **1.3.0** makes conflict detection meaning-aware and substantially reduces false positives in free-text metadata.
-
-The resolver now distinguishes:
-
-- `semantic_equivalent` — same meaning after deterministic token/anchor analysis;
-- `wording_variation` — compatible copy/detail differences with no contradictory factual anchor;
-- representation/temporal drift — different layers or observation times without an immediate contradiction;
-- `factual_disagreement` — materially different stable facts or identity anchors;
-- `logical_contradiction` — explicit opposite truth/polarity such as negation over substantially shared content.
-
-Numeric, money, date, URL and boolean semantics remain field-aware. The hosted **Evidence Inspector** surfaces these relation types directly so users can tell harmless copy variation from a real contradiction.
-
-### Evidence Inspector improvements
-
-- Meaning-aware conflict classification is shown directly in the hosted UI.
-- Meta, Open Graph and Twitter descriptions with compatible wording are no longer promoted to hard conflicts just because their strings differ.
-- Competing values remain visible with source layer, property, normalization, confidence, timestamps and resolver reasoning.
-- Repeated disagreements across crawled pages are grouped into conflict patterns instead of repeated generic `value_conflict` entries.
-- The analysis workflow now shows a live thinking/status overlay and automatically takes the user to the finished result.
-
-### Previous release: v1.2.0 — Claim Provenance & Temporal Consistency
-
-Version **1.2.0** introduced the provenance and temporal-consistency foundation that v1.3.0 builds on.
-
-The agent preserves and compares field-level observations across source HTML, rendered DOM, Open Graph, standard metadata, JSON-LD, Microdata, RDFa, HTTP headers and visible content. Instead of returning only one extracted value, it can explain **where each value came from, how it was normalized, whether sources actually conflict, and why a preferred value was selected**.
-
-Key v1.2.0 additions:
-
-- **Field-level provenance** with representation, layer, property/locator, raw value, normalized value, timestamps and evidence hashes.
-- **Claim resolution** with `consensus`, `compatible_variation`, `drift`, `conflict` and `insufficient_evidence` states.
-- **Semantic numeric comparison** for exact values, ranges, approximations and lower/upper bounds.
-- **Representation drift and stale-metadata detection** across source, structured and visible layers.
-- **Temporal consistency** through provenance-aware snapshots, ETag/Last-Modified capture and claim history.
-- **Evidence integrity** with SHA-256 hashes and W3C PROV-shaped export.
-- New machine actions: **`inspect_provenance`** and **`verify_claim`**.
-- MCP support for **2026-07-28** while retaining compatibility with earlier supported protocol revisions.
-- A dedicated **provenance consistency benchmark track** in the Hugging Face dataset.
-
-Example:
-
-```text
-Open Graph:      80,000+
-Rendered value:  100,502
-```
-
-`80,000+` is a lower bound, so `100,502` is not automatically a logical contradiction. The provenance engine can distinguish **compatible values** from **representation drift**, **precision differences**, **freshness divergence** and **suspected stale metadata**.
-
-👉 **[Read the provenance and consistency guide](docs/PROVENANCE.md)**  
-👉 **[See the full changelog](CHANGELOG.md)**  
-👉 **[Versioning policy](VERSIONING.md)**
+[Earlier versions and migration notes](CHANGELOG.md)
 
 ---
 
@@ -293,40 +229,7 @@ AI is an enhancement layer. It is **not required** for the main intelligence pip
 
 ---
 
-# ⚡ 5-minute quick start
-
-## 1. Clone and install
-
-```bash
-git clone https://github.com/vpicciuolo/url-intelligence-agent.git
-cd url-intelligence-agent
-npm install
-npm run build
-```
-
-Requires **Node.js 18.17+**.
-
-## 2. Investigate a public URL
-
-```bash
-node dist/src/cli.js investigate https://example.com
-```
-
-Or during development:
-
-```bash
-npm run dev -- investigate https://example.com
-```
-
-## 3. Open the interactive console
-
-```bash
-npm run dev
-```
-
-You will get the full action menu with **39 interactive operations**, including investigation, crawling, domain intelligence, social/contact discovery, SEO, security, monitoring, reports, MCP and API modes.
-
-## 4. Install globally if you want `url-agent` everywhere
+## Install globally if you want `url-agent` everywhere
 
 ```bash
 npm install -g github:vpicciuolo/url-intelligence-agent
@@ -542,7 +445,7 @@ Version 1.2.0 supports MCP **2026-07-28** and retains compatibility with **2025-
 From source:
 
 ```bash
-npm install
+npm ci
 npm run build
 npm run mcp
 ```
