@@ -48,7 +48,7 @@ Check `provenance` for evidence behind the fields. Use `npm run dev` to explore 
 <!-- HF_BENCHMARK_START -->
 ## 🧪 Reproducible URL Intelligence Benchmark
 
-On **2026-12-07**, the agent passed **55 of 55 cases**. Six HTML cases ran the full investigation. The rest exercise specific fetch, redirect, format and safety behavior. Live results can change with upstream sites.
+This run covered **55 cases** on **2026-12-07**. Live results can change with upstream sites.
 
 | Metric | Latest score |
 |---|---:|

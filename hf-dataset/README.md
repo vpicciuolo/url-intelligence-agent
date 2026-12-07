@@ -356,8 +356,8 @@ These results are generated automatically from the current open-source repositor
 | Reject/block safety accuracy | **100.00%** |
 | Full-agent HTML completion | **100.00%** |
 
-Generated: `2026-12-07T14:12:47Z`
-Git commit: `aaa8892b13bf8e7061014c0d69f19876f7a74723`
+Generated: `2026-12-07T14:25:17Z`  
+Git commit: `51c814141590e324b01e5c3161614ccd230c1abc`
 
 See `results/latest.md` for the group breakdown and failed-case list, and `results/latest.json` for machine-readable metrics.
 <!-- BENCHMARK_RESULTS_END -->
