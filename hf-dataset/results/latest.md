@@ -1,8 +1,8 @@
 # URL Intelligence Benchmark Results
 
-Generated: **2026-09-29T19:10:22Z**  
-Benchmark cases: **55**  
-Overall assertion score: **100.00%**  
+Generated: **2026-12-07T14:12:47Z**
+Benchmark cases: **55**
+Overall assertion score: **100.00%**
 Deterministic assertion score: **100.00%**
 
 | Metric | Passed | Total | Score |

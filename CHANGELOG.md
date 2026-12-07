@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+Add a verified command-line example, lock the dependency graph and refresh all 55 benchmark cases. Include the measurement date and sample size in future benchmark summaries.
+
+
 All notable changes to URL Intelligence Agent are documented here.
 
 
