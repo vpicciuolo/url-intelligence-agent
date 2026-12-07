@@ -4,6 +4,15 @@ Investigate a public URL from the command line. Trace a site’s identity, links
 
 [Try the hosted demo](https://huggingface.co/spaces/vpicciuolo/url-intelligence-agent) · [MCP](docs/MCP.md) · [HTTP API](docs/API.md) · [Deployment](docs/DEPLOYMENT.md) · [Release 1.5.0](https://github.com/vpicciuolo/url-intelligence-agent/releases/tag/v1.5.0) · [MIT](LICENSE)
 
+## What's new on main · 7 December 2026
+
+The [benchmark run](https://github.com/vpicciuolo/url-intelligence-agent/actions/runs/47841602375) passed **55 of 55 cases**, including all 18 reject or block cases and all 6 full HTML investigations. The [results by category](hf-dataset/results/latest.md) show what the benchmark measures. Live sites can change between runs.
+
+- Local installs and [Docker builds](Dockerfile) now use the same dependency lockfile. The example below shows how to trace a field back to its source.
+- [CI on five Node.js versions](https://github.com/vpicciuolo/url-intelligence-agent/actions/runs/47841602151) checks the v1.4 response contract alongside the current schema. See [how to run the checks](#verify-the-agent).
+
+These changes are on [`main`](CHANGELOG.md#unreleased). The latest tagged release is **v1.5.0**.
+
 # ⚡ 5-minute quick start
 
 Use a supported Node.js release and npm. From a terminal, run
@@ -61,7 +70,7 @@ This run covered **55 cases** on **2026-12-07**. Live results can change with up
 **Detailed results:** [hf-dataset/results/latest.md](hf-dataset/results/latest.md)
 <!-- HF_BENCHMARK_END -->
 
-## 🚀 What's new in v1.5.0 — Evidence Intelligence & Compatibility
+## 🚀 v1.5.0 release highlights — Evidence Intelligence & Compatibility
 
 Version **1.5.0** turns the v1.4 provenance foundation into a richer machine-actionable intelligence layer **without changing the v1.4 payload contract**.
 
@@ -73,7 +82,7 @@ meta.extensions.urlIntelligence
 
 Key additions:
 
-- **Frozen v1.4 compatibility contract** with dedicated schemas, golden compatibility tests and CI validation on Node 18, 20 and 22.
+- **Frozen v1.4 compatibility contract** with dedicated schemas, golden compatibility tests and CI validation on Node.js 18, 20, 22, 24 and 26.
 - **Severity Intelligence 2.0** with a 0–100 score and `info / low / medium / high / critical` bands while the legacy `none / low / medium / high` conflict field remains untouched.
 - **Stable reason codes** for contradictions, drift, stale metadata, pricing/currency issues, source concentration, canonical/indexability problems and security-posture findings.
 - **Global commerce intelligence** with broader ISO currency recognition, localized currency-symbol handling, cadence/unit context and explicit ambiguity reporting. The deterministic core never rewrites observed prices using live FX.
@@ -199,7 +208,7 @@ It is especially useful for:
 
 ## Navigation
 
-[Quick Start](#-5-minute-quick-start) · [How it works](#-how-the-agent-works) · [Capabilities](#-what-it-can-do) · [CLI](#-cli-command-reference) · [MCP](#-use-it-as-an-mcp-server) · [HTTP API](#-run-it-as-an-http-api) · [Docker](#-deploy-it) · [SDK](#-use-it-as-a-typescript-library) · [Reports](#-reports-and-exports) · [Monitoring](#-monitoring-and-change-detection) · [Provenance](docs/PROVENANCE.md) · [Configuration](#%EF%B8%8F-configuration) · [Security](#-security-model) · [Support](#-support-open-source-development)
+[Quick Start](#-5-minute-quick-start) · [How it works](#-how-the-agent-works) · [Capabilities](#-what-it-can-do) · [CLI](#-cli-command-reference) · [MCP](#-use-it-as-an-mcp-server) · [HTTP API](#-run-it-as-an-http-api) · [Docker](#-deploy-it) · [SDK](#-use-it-as-a-typescript-library) · [Reports](#-reports-and-exports) · [Monitoring](#monitoring-and-change-detection) · [Provenance](docs/PROVENANCE.md) · [Configuration](#configuration) · [Security](#security-model) · [Support](#-support-open-source-development)
 
 ---
 
@@ -700,6 +709,8 @@ RAG output is designed around clean, citation-friendly documents and content che
 
 ---
 
+<a id="monitoring-and-change-detection"></a>
+
 # 👁️ Monitoring and change detection
 
 Create a snapshot:
@@ -794,6 +805,8 @@ The reasoning layer is instructed not to invent unsupported facts.
 
 ---
 
+<a id="configuration"></a>
+
 # ⚙️ Configuration
 
 Start from:
@@ -843,6 +856,8 @@ cp .env.example .env
 The default settings intentionally bound network and crawl behavior. Increase them only when your workload requires it.
 
 ---
+
+<a id="security-model"></a>
 
 # 🛡️ Security model
 
@@ -959,29 +974,27 @@ The listing-generation and URL enrichment workflows are especially useful when a
 
 ---
 
+<a id="verify-the-agent"></a>
+
 # 🧪 Tests and benchmark
 
-Typecheck:
+After `npm ci`, run the TypeScript checks, the test suite and the focused v1.4 compatibility check. The final command validates the provenance fixtures and requires Python 3 as `python3`.
 
 ```bash
 npm run typecheck
-```
-
-Tests:
-
-```bash
 npm test
+npm run test:compat-v14
+npm run test:provenance-fixtures
 ```
 
-Benchmark:
+The December checks passed **31 tests** and **7 provenance fixtures**. The suite covers mixed DNS answers, blocked addresses and claims with lower bounds such as `80,000+`.
 
-```bash
-npm run benchmark
-```
+| To run | Command | What to expect |
+| --- | --- | --- |
+| CLI benchmark | `npm run benchmark` | Uses the built-in cases. To supply [the example list](benchmarks/urls.json), run `npm run benchmark -- benchmarks/urls.json`. |
+| Public benchmark | `npm run benchmark:hf` | Runs the network cases and scores the results with Python 3. This rewrites predictions and reports in [`hf-dataset/results/`](hf-dataset/results/). |
 
-The repository includes a benchmark fixture under `benchmarks/urls.json` for repeatable reliability testing. The automated test suite also includes address-classification and mixed-DNS-answer regression checks for the SSRF boundary plus v1.2.0 provenance/consistency cases, including correct lower-bound semantics such as `80,000+` vs `100,502`.
-
-The public Hugging Face benchmark dataset now includes a dedicated provenance configuration and deterministic fixture/validator track.
+Use a fresh checkout for the public benchmark if you want to keep local results. Compare your run with the [published dataset](https://huggingface.co/datasets/vpicciuolo/url-intelligence-benchmark).
 
 ---
 
